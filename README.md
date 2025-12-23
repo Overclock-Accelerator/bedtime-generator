@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bedtime Story Generator 🌙✨
 
-## Getting Started
+An AI-powered bedtime story generator that creates personalized, rhyming stories for children using OpenAI's GPT-4o-nano model.
 
-First, run the development server:
+## Features
+
+- **Personalized Stories**: Input children's names, ages, and preferences
+- **Interactive Form**: Beautiful, user-friendly interface with clickable options
+- **AI-Powered**: Generates unique stories with rhymes and chapter divisions
+- **Customizable**: Choose characters, themes, and story length
+- **Beautiful Design**: Warm, whimsical storybook aesthetic
+
+## Setup
+
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure OpenAI API Key
+
+Create a `.env.local` file in the root directory:
+
+```bash
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+Get your API key from [OpenAI Platform](https://platform.openai.com/api-keys)
+
+### 3. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Form Page** (`/`): Parents fill out a form with:
+   - Children's names and ages
+   - Preferred characters (dragons, animals, knights, etc.)
+   - Theme to emphasize (kindness, bravery, friendship, etc.)
+   - Story length (5, 10, or 15 minutes)
 
-## Learn More
+2. **Story Generation**: The app sends the form data to OpenAI's GPT-4o-nano model with a carefully crafted prompt that ensures:
+   - Rhyming throughout the story
+   - Age-appropriate content
+   - Incorporation of selected characters and themes
+   - Proper story structure with sections/chapters
 
-To learn more about Next.js, take a look at the following resources:
+3. **Story Display** (`/story`): The generated story is displayed with:
+   - Title
+   - Multiple sections with headlines
+   - Numbered chapters
+   - Beautiful formatting and decorations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **AI Model**: OpenAI GPT-5-nano (Responses API)
+- **API**: OpenAI SDK (latest)
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+bedtime-generator/
+├── app/
+│   ├── api/
+│   │   └── generate-story/
+│   │       └── route.ts          # API endpoint for story generation
+│   ├── story/
+│   │   └── page.tsx              # Story display page
+│   ├── page.tsx                  # Main form page
+│   ├── layout.tsx
+│   └── globals.css
+├── public/
+├── .env.local                     # Environment variables (create this)
+└── package.json
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `OPENAI_API_KEY` | Your OpenAI API key | Yes |
+
+## Customization
+
+### Adding New Character Options
+
+Edit the `characterOptions` array in `app/page.tsx`:
+
+```typescript
+const characterOptions = [
+  'Friendly Dragons',
+  'Talking Animals',
+  // Add more here
+];
+```
+
+### Adding New Themes
+
+Edit the `themeOptions` array in `app/page.tsx`:
+
+```typescript
+const themeOptions = [
+  'Kindness & Sharing',
+  'Bravery & Courage',
+  // Add more here
+];
+```
+
+### Adjusting Story Length Options
+
+Edit the `lengthOptions` array in `app/page.tsx`:
+
+```typescript
+const lengthOptions = [
+  'Short (5 min)',
+  'Medium (10 min)',
+  'Long (15 min)',
+];
+```
+
+## License
+
+MIT
